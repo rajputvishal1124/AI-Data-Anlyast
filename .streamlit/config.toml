@@ -1,0 +1,41 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 100
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0B6B3A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF6EF"
+textColor = "#10261B"
+borderColor = "#C9DDCD"
+baseRadius = "4px"
+font = "Spline Sans, sans-serif"
+headingFont = "Bricolage Grotesque, sans-serif"
+codeFont = "Spline Sans Mono, monospace"
+codeFontSize = "13px"
+
+[theme.sidebar]
+backgroundColor = "#F6FAF7"
+
+[[theme.fontFaces]]
+family = "Spline Sans"
+url = "app/static/SplineSans.ttf"
+weight = "300 700"
+
+[[theme.fontFaces]]
+family = "Spline Sans Mono"
+url = "app/static/SplineSansMono.ttf"
+weight = "300 700"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/BricolageGrotesque.ttf"
+weight = "200 800"

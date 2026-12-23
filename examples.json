@@ -1,0 +1,18 @@
+[
+  {
+    "question": "How did revenue change each month?",
+    "sql": "SELECT strftime(invoice_date, '%Y-%m') AS month,\n       ROUND(SUM(quantity * price), 2) AS revenue\nFROM sales\nWHERE invoice NOT LIKE 'A%'\nGROUP BY month\nORDER BY month"
+  },
+  {
+    "question": "What are the top 10 products by revenue?",
+    "sql": "SELECT stock_code,\n       mode(description) FILTER (price > 0 AND quantity > 0) AS product,\n       ROUND(SUM(quantity * price), 2) AS revenue\nFROM sales\nWHERE invoice NOT LIKE 'A%'\n  AND regexp_matches(stock_code, '^[0-9]{5}')\nGROUP BY stock_code\nORDER BY revenue DESC\nLIMIT 10"
+  },
+  {
+    "question": "What percent of customers are repeat customers?",
+    "sql": "WITH orders AS (\n  SELECT customer_id,\n         COUNT(DISTINCT invoice) AS order_count\n  FROM sales\n  WHERE invoice NOT LIKE 'C%'\n    AND invoice NOT LIKE 'A%'\n    AND quantity > 0 AND price > 0\n    AND customer_id IS NOT NULL\n  GROUP BY customer_id\n)\nSELECT ROUND(100.0 * COUNT(*) FILTER (order_count >= 2)\n             / COUNT(*), 2) AS repeat_customers_percent\nFROM orders"
+  },
+  {
+    "question": "Which 5 countries outside the UK bring in the most revenue?",
+    "sql": "SELECT country,\n       ROUND(SUM(quantity * price), 2) AS revenue\nFROM sales\nWHERE invoice NOT LIKE 'A%'\n  AND country <> 'United Kingdom'\nGROUP BY country\nORDER BY revenue DESC\nLIMIT 5"
+  }
+]

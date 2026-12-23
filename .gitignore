@@ -1,0 +1,8 @@
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+.pytest_cache/
+*.duckdb
+tests/results_*.csv
+data/online_retail_II.*
